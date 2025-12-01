@@ -1,0 +1,10 @@
+﻿1. Is there a fault in the program? If so, locate it and explain.
+   1. Firstly, a main function is required in order to run and debug the program. This is a requirement by C++ and I cannot debug the program otherwise. The problem with the program is that it does not check the first value of the attendance records to see if there is a absence on the first day.
+2. Define a test case that does not execute the fault. Start from this question, if it is possible, you should give the test case (the attendance record with 10 values), the expected output and the actual output. If impossible, explain the reason. Besides, you should implement the complete program, including the functions under test, and verify your inputs along with their corresponding outputs.
+   1. The test case that does not execute the fault is {1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, the expected output for this is false and the actual output is also false, even with it skipping over the first value all others should result in a false value for failing to show to lecture.
+3. Define a test case that executes the fault but does not result in an error state.
+   1. {0, 1, 1, 0, 1, 1, 0, 1, 0, 1}, this executes the fault and does not count an absence when it should, however, the three other absences make up for that error and properly result in a true value for failing to show to lecture.
+4. Define a test case that results in an error state but not a failure.
+   1. {0, 1, 1, 1, 0, 1, 1, 0, 1, 1}, this should return with true for failing to show up to lecture with less than 3 absences, but it returns false because of the fault not reading the first value of the absence records.
+5. Define a test case that results in failure.
+   1. {0, 1, 1, 1, 1, 1, 1, 1, 1, 1}, this absence at index 0 is the only one, and skipping it causes the program to behave differently than what was intended, counting 0 absences when there was one.
